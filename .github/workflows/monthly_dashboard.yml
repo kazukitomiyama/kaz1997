@@ -1,0 +1,41 @@
+name: 月次ダッシュボード（毎月1日）
+
+on:
+  schedule:
+    # 毎月 1 日 0:12 UTC ≒ 9:12 JST
+    - cron: '12 0 1 * *'
+  workflow_dispatch:
+
+jobs:
+  dashboard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Restore db_ids.json
+        run: |
+          mkdir -p config
+          echo '${{ secrets.DB_IDS_JSON }}' > config/db_ids.json
+
+      - name: Run monthly dashboard
+        env:
+          NOTION_INTEGRATION_SECRET: ${{ secrets.NOTION_INTEGRATION_SECRET }}
+          NOTION_PARENT_PAGE_ID: ${{ secrets.NOTION_PARENT_PAGE_ID }}
+          FREEE_CLIENT_ID: ${{ secrets.FREEE_CLIENT_ID }}
+          FREEE_CLIENT_SECRET: ${{ secrets.FREEE_CLIENT_SECRET }}
+          FREEE_COMPANY_ID: ${{ secrets.FREEE_COMPANY_ID }}
+          FREEE_FISCAL_YEAR_END_MONTH: ${{ vars.FREEE_FISCAL_YEAR_END_MONTH || '12' }}
+          SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
+          SLACK_CHANNEL_DASHBOARD: ${{ vars.SLACK_CHANNEL_DASHBOARD || '#accounting-dashboard' }}
+        run: python -m scripts.run_dashboard

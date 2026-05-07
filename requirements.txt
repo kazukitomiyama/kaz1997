@@ -1,0 +1,29 @@
+# --- Core HTTP / API ---
+requests>=2.32.0
+python-dotenv>=1.0.1
+
+# --- Notion ---
+notion-client>=2.2.1
+
+# --- PDF generation (invoice) ---
+reportlab>=4.2.0
+
+# --- Gmail API ---
+google-api-python-client>=2.140.0
+google-auth>=2.34.0
+google-auth-oauthlib>=1.2.1
+google-auth-httplib2>=0.2.0
+
+# --- Slack ---
+slack-sdk>=3.31.0
+
+# --- Browser automation (local journalize) ---
+playwright>=1.46.0
+
+# --- Date / Timezone ---
+python-dateutil>=2.9.0
+pytz>=2024.1
+
+# --- Dev / Testing ---
+pytest>=8.3.0
+ruff>=0.6.0

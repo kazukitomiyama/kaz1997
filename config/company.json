@@ -1,0 +1,31 @@
+{
+  "name": "株式会社MUFASA Technology",
+  "name_kana": "カ）ムファサテクノロジー",
+  "type": "corporation",
+  "invoice_registered": true,
+  "invoice_number": "T0000000000000",
+  "bank": {
+    "name": "GMOあおぞらネット銀行",
+    "branch": "法人営業部",
+    "branch_code": "101",
+    "account_type": "普通",
+    "account_number": "1197789",
+    "account_holder_kana": "カ）ムファサテクノロジー"
+  },
+  "accounting": {
+    "software": "freee",
+    "fiscal_year_end_month": 12,
+    "default_invoice_payment_due_days": 30
+  },
+  "cards": [
+    {"name": "UPSIDER", "settlement_date": null, "payment_account": "main_bank"},
+    {"name": "freeeカード", "settlement_date": null, "payment_account": "main_bank"},
+    {"name": "アメックス", "settlement_date": null, "payment_account": "main_bank"}
+  ],
+  "tax_accountant": {
+    "exists": true,
+    "share_dashboard": true,
+    "email": null,
+    "slack_user_id": null
+  }
+}

@@ -1,0 +1,46 @@
+# Secrets / credentials
+.env
+.env.*
+!.env.example
+config/db_ids.json
+config/freee_token.json
+config/gmail_token.json
+config/gmail_credentials.json
+config/playwright_state.json
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Playwright
+playwright-report/
+test-results/
+.playwright/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# Logs
+*.log
+logs/
+
+# Generated invoices
+output/
+invoices_pdf/

@@ -1,0 +1,38 @@
+name: 仕訳リマインダー（毎月28日）
+
+on:
+  schedule:
+    # 毎月 28 日 0:25 UTC ≒ 9:25 JST
+    - cron: '25 0 28 * *'
+  workflow_dispatch:
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install slack_sdk only
+        run: pip install slack_sdk python-dotenv
+
+      - name: Send reminder
+        env:
+          SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
+          SLACK_CHANNEL_ALERTS: ${{ vars.SLACK_CHANNEL_ALERTS || '#accounting-alerts' }}
+        run: |
+          python - <<'PY'
+          import os
+          from slack_sdk import WebClient
+          channel = os.environ["SLACK_CHANNEL_ALERTS"]
+          msg = (
+              ":bell: *月次仕訳リマインダー*\n"
+              "ローカル PC で以下のコマンドを実行してください（要：PC起動／freeeログイン状態）\n"
+              "```\npython -m freee_playwright.bulk_journalize --apply\n```\n"
+              "完了後 freee 会計の「自動で経理」画面が空になっていることを確認してください。"
+          )
+          WebClient(token=os.environ["SLACK_BOT_TOKEN"]).chat_postMessage(channel=channel, text=msg)
+          PY
