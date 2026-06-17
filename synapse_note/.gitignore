@@ -1,0 +1,20 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# DB / runtime
+synapse.db
+synapse.db-*
+*.db-wal
+*.db-shm
+
+# 生成された成果物（テンプレートのみ追跡）
+deliverables/*
+!deliverables/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/

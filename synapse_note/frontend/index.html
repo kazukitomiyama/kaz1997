@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SYNAPSE NOTE</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <canvas id="stars"></canvas>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot"></span> SYNAPSE&nbsp;NOTE
+    </div>
+    <div class="status" id="engineStatus">起動中…</div>
+  </header>
+
+  <main>
+    <!-- 中央のコア（マイク） -->
+    <section class="core">
+      <div class="orb" id="orb">
+        <button id="micBtn" class="mic" title="話しかけて開始">
+          <svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true">
+            <path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v5a3 3 0 0 0 3 3z"/>
+            <path d="M19 11a7 7 0 0 1-14 0M12 18v3" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <p class="hint" id="hint">マイクをタップして話しかけてください。<br/>タイピング不要 — 会話するだけ。</p>
+      <p class="live" id="liveText"></p>
+    </section>
+
+    <!-- パネル群 -->
+    <div class="grid">
+      <section class="panel">
+        <h2>💡 アイデア <span class="count" id="ideaCount">0</span></h2>
+        <ul class="list" id="ideaList"></ul>
+      </section>
+
+      <section class="panel">
+        <h2>✅ タスク <span class="count" id="taskCount">0</span></h2>
+        <ul class="list" id="taskList"></ul>
+      </section>
+
+      <section class="panel wide">
+        <h2>🌀 会話ログ</h2>
+        <div class="log" id="log"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- 成果物ビューア -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <span id="modalTitle">成果物</span>
+        <button id="modalClose">✕</button>
+      </div>
+      <pre id="modalBody"></pre>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
